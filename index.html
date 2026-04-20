@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Congratulations!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    .container {
+      max-width: 620px;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .emoji {
+      font-size: 70px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 34px;
+      color: #1a73e8;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.7;
+      margin-bottom: 30px;
+      color: #444;
+    }
+
+    .countdown {
+      font-size: 32px;
+      font-weight: 600;
+      color: #d32f2f;
+      margin: 35px 0;
+      letter-spacing: 2px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #1a73e8, #34a853);
+      color: white;
+      padding: 16px 45px;
+      font-size: 21px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 50px;
+      box-shadow: 0 8px 15px rgba(26, 115, 232, 0.3);
+      transition: all 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 20px rgba(26, 115, 232, 0.4);
+    }
+
+    .footer {
+      margin-top: 40px;
+      font-size: 14px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="emoji">🎉</div>
+    
+    <h1>Congratulations!</h1>
+    
+    <p>
+      You have been selected as a lucky prize recipient in our exclusive giveaway program.<br><br>
+      To claim your prize, please complete 2 short surveys. It only takes a few minutes!
+    </p>
+    
+    <div class="countdown" id="countdown">02:00</div>
+    
+    <a href="https://appchecker.space/cl/i/271x3k" class="btn" target="_blank">
+      Claim Here
+    </a>
+    
+    <div class="footer">
+      This offer is available for a limited time only
+    </div>
+  </div>
+
+  <script>
+    // Countdown 2 minutes
+    let timeLeft = 120; // 120 seconds
+
+    function updateCountdown() {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      const display = `\( {minutes.toString().padStart(2, '0')}: \){seconds.toString().padStart(2, '0')}`;
+      
+      document.getElementById('countdown').textContent = display;
+
+      if (timeLeft > 0) {
+        timeLeft--;
+      } else {
+        document.getElementById('countdown').innerHTML = `
+          <span style="color: #d32f2f; font-size: 24px;">
+            Time's Up!
+          </span>`;
+      }
+    }
+
+    // Start countdown
+    setInterval(updateCountdown, 1000);
+    updateCountdown(); // Initial call
+  </script>
+</body>
+</html>
